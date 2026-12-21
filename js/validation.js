@@ -1,0 +1,10 @@
+window.validate=form=>{let ok=true;const f=form.elements;
+[...f].forEach(i=>{const s=i.parentElement.querySelector('small');if(!s)return;const v=i.value.trim();let m='';
+if(i.required&&!v)m='Bu maydonni to‘ldiring';
+else if(v&&i.name==='phone'&&!/^\+?[\d\s()-]{9,20}$/.test(v))m='Telefon raqamini to‘g‘ri kiriting';
+else if(v&&i.name==='telegram'&&!/^@?\w{5,32}$/.test(v))m='Username 5–32 ta harf, raqam yoki _';
+else if(v&&i.name==='email'&&!/^\S+@\S+\.\S+$/.test(v))m='Email noto‘g‘ri';
+else if(i.name==='password'&&v.length<8)m='Kamida 8 belgi';
+else if(i.name==='confirm'&&i.value!==f.password.value)m='Parollar mos emas';
+s.textContent=m;if(m)ok=false});return ok};
+document.getElementById('show')?.addEventListener('change',e=>document.querySelectorAll('[name=password],[name=confirm]').forEach(i=>i.type=e.target.checked?'text':'password'));

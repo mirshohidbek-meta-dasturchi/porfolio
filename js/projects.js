@@ -1,0 +1,7 @@
+(()=>{const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+window.favFail=img=>{const q=JSON.parse(img.dataset.next);if(q.length){img.dataset.next=JSON.stringify(q.slice(1));img.src=q[0]}else img.replaceWith(Object.assign(document.createElement('span'),{className:'fav',textContent:img.alt[0]}))};
+const card=p=>{const u=new URL(p.url),all=[p.favicon,u.origin+'/favicon.ico',`https://www.google.com/s2/favicons?domain=${u.hostname}&sz=64`].filter(Boolean);
+return `<article class="card tilt rv" data-name="${esc(p.name.toLowerCase())}"><img class="fav" loading="lazy" alt="${esc(p.name)}" src="${esc(all[0])}" data-next='${esc(JSON.stringify(all.slice(1)))}' onerror="favFail(this)"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><em class="${p.platform}">${p.platform==='Vercel'?'▲':'◆'} ${p.platform}</em><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Open Website</a></article>`};
+document.querySelectorAll('[data-list]').forEach(g=>{const k=g.dataset.list;let l=PROJECTS.filter(p=>k==='all'||p.platform===k);g.innerHTML=l.map(card).join('');
+if(k==='all'){const cards=[...g.children],more=document.createElement('button');let open=false;more.className='btn alt more';g.after(more);const q=document.getElementById('q');
+const show=()=>{const s=q.value.trim().toLowerCase();cards.forEach((c,i)=>c.hidden=s?!c.dataset.name.includes(s):!open&&i>=8);more.hidden=!!s;more.textContent=open?'Kamroq ko‘rsatish':`Barcha ${cards.length} ta loyihani ko‘rsatish`};more.onclick=()=>{open=!open;show()};q.oninput=show;show()}})})();

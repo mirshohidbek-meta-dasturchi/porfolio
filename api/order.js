@@ -1,0 +1,3 @@
+const {handler,telegram,format}=require('./_lib');
+const F=[['firstName','👤 Ism',1,60],['lastName','👤 Familiya',1,60],['phone','📞 Telefon',1,20],['telegram','📱 Telegram',1,40],['email','✉️ Email',0,100],['address','📍 Manzil',0],['type','🌐 Sayt turi',1,40],['siteName','🏷 Sayt nomi',1,100],['design','🎨 Dizayn',1,1000],['colors','🖌 Ranglar',1],['features','⚙️ Funksiyalar',1,1000],['budget','💰 Budjet',1,100],['comment','📝 Qo‘shimcha izoh',0,1000]];
+module.exports=handler(F,async(d,b,out)=>{await telegram(format('🟠 YANGI SAYT BUYURTMASI',F,d).slice(0,4000));out(200,{message:'Buyurtma yuborildi! Tez orada bog‘lanaman.'})});
